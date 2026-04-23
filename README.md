@@ -17,6 +17,29 @@
 | OUTPUT_FILE | Output filename | OUTPUT_FILE=maze.txt |
 | PERFECT | is the mazwe perfect ? | PERFECT=True |
 
+### Thinking and buildings
+
+In this chapter, we will describe our ideas, how we proceed and how we code this project.
+
+First of all, a maze is a grid of x * y cells, with x being the *width* and y the *height* of the grid.
+
+Each cell of this grid has 4 bytes, representing the 4 walls of it : north "N", south "S", east "E" and west "W". Every byte has 2 values : either 0 when it's opened (no wall) or 1 when there is a wall. Every cell has as well a unique location, represented as a tuple (x,y).
+
+We can then define a class simply with a class :
+class Cell:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+        self.visited = False
+        self.walls = {
+            "N": True,
+            "S": True,
+            "E": True,
+            "W": True
+        }
+
+*IDEA : the point of a maze is to connect a unique **ENTRY** cell to a unique **EXIT** cell. In order to make the locations of them more convenient, we can assume that the **ENTRY** cell can be the top-left one (x,y)=(0,0) and the **EXIT** cell can be the bottom-right one (x,y)=(WIDTH,HEIGHT).*
+
 
 
 # INSTRCUTIONS
@@ -37,10 +60,13 @@ The Makefile should give the following instructions :
 
 # RESSOURCES
 
-this [GitHub] (https://github.com/r3dBust3r/42-a-maze-ing)
+this [GitHub](https://github.com/r3dBust3r/42-a-maze-ing)
 
-this [GitHub] as well (https://github.com/M4F-S/Python-/tree/main/course/amazing-maze)
+this [GitHub](https://github.com/M4F-S/Python-/tree/main/course/amazing-maze) as well 
 
-good [article] about Recursive Backtracking Algorithm (https://aryanab.medium.com/maze-generation-recursive-backtracking-5981bc5cc766)
+good [article](https://aryanab.medium.com/maze-generation-recursive-backtracking-5981bc5cc766) about Recursive Backtracking Algorithm 
 
-General [overview] git team work (https://jbinternational.co.uk/article/view/1366)
+General [overview](https://jbinternational.co.uk/article/view/1366) git team work 
+
+Very useful artcile about the different Git [commands](https://www.datacamp.com/blog/git-commands?utm_cid=19589720821&utm_aid=152984011134&utm_campaign=230119_1-ps-other~dsa-tofu~all_2-b2c_3-emea_4-prc_5-na_6-na_7-le_8-pdsh-go_9-nb-e_10-na_11-na&utm_loc=9043091-&utm_mtd=-c&utm_kw=&utm_source=google&utm_medium=paid_search&utm_content=ps-other~emea-en~dsa~tofu~blog~data-engineering&gad_source=1&gad_campaignid=19589720821&gclid=CjwKCAjwhqfPBhBWEiwAZo196g58OT_24cZ07ACLZgSU2a4v6nKhyMlkmBGR6xKwfJAo9rTTRHbs3RoCvawQAvD_BwE)
+
