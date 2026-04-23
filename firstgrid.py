@@ -1,0 +1,99 @@
+import random
+
+
+class Cell:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y #x and y are the position of the cell in the maze
+        self.visited = False
+        self.walls = {
+            "N": True,
+            "S": True,
+            "E": True,
+            "W": True
+        }
+
+
+class Maze:
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+        self.grid = [
+            [Cell(x,y) for x in range(width)]
+            for y in range(height)
+            ]
+
+    def get_neighbors(self, cell):
+        neighbors = []
+        directions = [
+            (0, -1, "N"),
+            (0, 1, "S"),
+            (-1, 0, "W"),
+            (1, 0, "E")
+        ]
+
+        for dx, dy, direction in directions:
+            nx = cell.x + dx
+            ny = cell.y + dy
+
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+                neighbor = self.grid[ny][nx]
+                if not neighbor.visited:
+                    neighbors.append((neighbor, direction))
+
+        return neighbors
+    
+    def generate(self):
+        stack = []
+        current = self.grid[0][0]
+        current.visited = True
+
+        while True:
+            neighbors = self.get_neighbors(current)
+
+            if neighbors:
+                next_cell, direction = random.choice(neighbors)
+                stack.append(current)
+
+                self.remove_wall(current, next_cell, direction)
+
+                next_cell.visited = True
+                current = stack.pop()
+
+            elif stack:
+                current = stack.pop()
+
+            else:
+                break
+
+    def remove_wall(self, current, next_cell, direction): #remove a wall from a cell and the wall from the other cell
+        opposite = {"N": "S", "S": "N", "W": "E", "E": "W"}
+
+        current.walls[direction] = False
+        next_cell.walls[opposite[direction]] = False
+
+
+def display(maze): #display 2 lines for every row of the grid : top one ( horizontal walls)
+    #and middle one (vertical wall and cell)
+    for row in maze.grid:
+        top = ""
+        middle = ""
+
+        for cell in row:
+            top += "+---" if cell.walls["N"] else "+   "
+            middle += "|   " if cell.walls["W"] else "    "
+
+        print(top + "+") #print the end of the top line
+        print(middle + "|") #print the end of the middle line
+
+    print("+---" * maze.width + "+") #print the very last row of the grid (the sourthmost walls)
+
+
+def main():
+    maze = Maze(10, 10)
+    maze.generate()
+    display(maze)
+
+
+if __name__ == "__main__":
+    main()
