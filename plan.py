@@ -9,18 +9,6 @@
 # - should it be always solvable ?
 # - do we want one unique solution ?
 
-class Cell:
-    def __init__(self, x, y):
-        self.x = x
-        self.y = y #x and y are the position of the cell in the maze
-        self.visited = False
-        self.walls = {
-            "N": True,
-            "S": True,
-            "E": True,
-            "W": True
-        }
-
 
 # 2. pick  a simple algorithm :
 
