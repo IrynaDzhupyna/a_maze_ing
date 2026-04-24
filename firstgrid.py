@@ -22,6 +22,8 @@ class Maze:
             [Cell(x,y) for x in range(width)]
             for y in range(height)
             ]
+        self.entry = self.grid[0][0]
+        self.exit = self.grid[self.height-1][self.width-1]
 
     def get_neighbors(self, cell): # get the neighbor cell of the current cell
         neighbors = []
@@ -66,6 +68,9 @@ class Maze:
             else:
                 break
 
+        self.entry.walls["N"] = False
+        self.exit.walls["S"] = False
+
     def remove_wall(self, current, next_cell, direction): #remove a wall from a cell
         # and the wall from the other (opposite) cell
         opposite = {"N": "S", "S": "N", "W": "E", "E": "W"}
@@ -82,7 +87,15 @@ def display(maze): #display 2 lines for every row of the grid : top one ( horizo
 
         for cell in row:
             top += "+---" if cell.walls["N"] else "+   "
-            middle += "|   " if cell.walls["W"] else "    "
+            if cell == maze.entry:
+                middle += "| A "
+            elif cell == maze.exit:
+                middle += "| B "
+            elif cell.walls["W"]:
+                middle += "|   "
+            else:
+                middle += "    "
+            # middle += "|   " if cell.walls["W"] else "    "
 
         print(top + "+") #print the end of the top line
         print(middle + "|") #print the end of the middle line
