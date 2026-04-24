@@ -86,15 +86,24 @@ def display(maze): #display 2 lines for every row of the grid : top one ( horizo
         middle = ""
 
         for cell in row:
-            top += "+---" if cell.walls["N"] else "+   "
-            if cell == maze.entry:
-                middle += "| A "
-            elif cell == maze.exit:
-                middle += "| B "
-            elif cell.walls["W"]:
-                middle += "|   "
+            if cell.walls["N"]:
+                top += "+---"
+            elif cell == maze.entry:
+                top += "+---" 
             else:
-                middle += "    "
+                top += "+   "
+                
+            if cell.walls["W"]:
+                middle += "|"
+            else:
+                middle += " "
+            
+            if cell == maze.entry:
+                middle += " A "
+            elif cell == maze.exit:
+                middle += " B "
+            else:
+                middle += "   "
             # middle += "|   " if cell.walls["W"] else "    "
 
         print(top + "+") #print the end of the top line
