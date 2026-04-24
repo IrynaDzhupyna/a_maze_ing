@@ -2,11 +2,11 @@
 .venv/
 
 # Python cache
-__pycache__
-*.__pycache__
+*/__pycache__
 
 # Type checker cache
 .mypy_cache/
 
 # Pytest cache
-./pytest_cache
+.pytest_cache
+test/

@@ -1,34 +1,36 @@
-NAME = a_maze_ing.py
+SRC = src
+
+NAME = $(SRC)/a_maze_ing.py
 CONFIG = config.txt
 
-PYTHON = python3
 VENV = .venv
-PY = $(VENV)/bin/python3
-PIP = $(VENV)/bin/pip
 
 run: install
-	$(PYTHON) $(NAME) $(CONFIG)
+	uv run $(NAME) $(CONFIG)
 
-install:
-	#create a virtual enviroment in inside existing folder
-	$(PYTHON) -m venv .$(VENV)
-	$(PIP) install -r requirements.txt
+install: $(VENV)
+
+$(VENV): pyproject.toml uv.lock
+	@# create a virtual enviroment in inside existing folder
+	pipx install uv
+	uv venv --python 3.10
+	uv sync
 
 debug:
-	$(PYTHON) -m pdb $(NAME) $(CONFIG)
+	uv run python -m pdb $(NAME) $(CONFIG)
 
 clean:
-	rm -rf $(VENV) __pycache__ .mypy_cache .pytest_cache
+	rm -rf $(VENV) */__pycache__ .mypy_cache .pytest_cache
 
 lint:
-	$(VENV)/bin/flake8
-	$(VENV)/bin/mypy . --strick
+	uvx flake8 $(SRC)
+	uvx mypy $(SRC)
 
 lint-strict:
-	flake8 .
-	mypy . --strict
+	uvx flake8 $(SRC)
+	uvx mypy --strict $(SRC)
 
-freeze:
-	$(VENV)/bin/pip freeze > requirements.txt
+test:
+	uvx pytest
 
-.PHONY: run install debug clean lint lint-strict freeze
+.PHONY: run install debug clean lint lint-strict
