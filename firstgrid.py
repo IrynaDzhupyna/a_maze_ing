@@ -17,15 +17,15 @@ class Cell:
 class Maze:
     def __init__(self, width, height):
         self.width = width
-        self.height = height
+        self.height = height #width and height define the size of the grid
         self.grid = [
             [Cell(x,y) for x in range(width)]
             for y in range(height)
             ]
 
-    def get_neighbors(self, cell):
+    def get_neighbors(self, cell): # get the neighbor cell of the current cell
         neighbors = []
-        directions = [
+        directions = [ # pick one of the 4 directions
             (0, -1, "N"),
             (0, 1, "S"),
             (-1, 0, "W"),
@@ -45,7 +45,7 @@ class Maze:
     
     def generate(self):
         stack = []
-        current = self.grid[0][0]
+        current = self.grid[0][0] # start at the (0,0) coordinate (top left corner)
         current.visited = True
 
         while True:
@@ -57,8 +57,8 @@ class Maze:
 
                 self.remove_wall(current, next_cell, direction)
 
-                next_cell.visited = True
-                current = stack.pop()
+                next_cell.visited = True # set the next cell as 'visited'
+                current = next_cell # set the next cell as the current one
 
             elif stack:
                 current = stack.pop()
@@ -66,11 +66,12 @@ class Maze:
             else:
                 break
 
-    def remove_wall(self, current, next_cell, direction): #remove a wall from a cell and the wall from the other cell
+    def remove_wall(self, current, next_cell, direction): #remove a wall from a cell
+        # and the wall from the other (opposite) cell
         opposite = {"N": "S", "S": "N", "W": "E", "E": "W"}
 
-        current.walls[direction] = False
-        next_cell.walls[opposite[direction]] = False
+        current.walls[direction] = False # destroys one wall of the current cell
+        next_cell.walls[opposite[direction]] = False # destroys the opposite wall of the next cell
 
 
 def display(maze): #display 2 lines for every row of the grid : top one ( horizontal walls)
@@ -90,9 +91,9 @@ def display(maze): #display 2 lines for every row of the grid : top one ( horizo
 
 
 def main():
-    maze = Maze(10, 10)
-    maze.generate()
-    display(maze)
+    maze = Maze(10, 10) # create a width x height grid with the class Maze
+    maze.generate() # generate a unique path throught all the cells with DFS
+    display(maze) # display the grid on the terminal
 
 
 if __name__ == "__main__":
